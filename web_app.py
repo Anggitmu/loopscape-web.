@@ -10,7 +10,7 @@ st.set_page_config(
     layout="centered",
 )
 import urllib.request
-import csv
+import re
 
 SHEET_URL = "https://google.com"
 
@@ -25,10 +25,8 @@ def cek_kode():
 
     try:
         req = urllib.request.Request(SHEET_URL, headers={"User-Agent": "Mozilla/5.0"})
-        response = urllib.request.urlopen(req, timeout=10)
-        lines = [line.decode("utf-8-sig") for line in response.readlines()]
-        reader = csv.reader(lines)
-        daftar_kode = [row[0].strip().upper() for row in reader if row and row[0].strip()]
+        isi_teks = urllib.request.urlopen(req, timeout=10).read().decode("utf-8", errors="ignore").upper()
+        daftar_kode = re.findall(r"VIP-\d+", isi_teks)
 
         if input_user in daftar_kode:
             st.session_state["authenticated"] = True
