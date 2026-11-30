@@ -12,7 +12,7 @@ st.set_page_config(
 import urllib.request
 import re
 
-SHEET_URL = "https://google.com"
+SHEET_URL = "https://docs.google.com/spreadsheets/d/1YHZQbrRh7IJZI2-6Vk6tz8DcAtUFPtZGnD6lG7nk6oY/edit?usp=sharing"
 
 if "authenticated" not in st.session_state:
     st.session_state["authenticated"] = False
