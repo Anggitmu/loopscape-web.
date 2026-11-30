@@ -9,15 +9,33 @@ st.set_page_config(
     page_icon="🌙",
     layout="centered",
 )
+import urllib.request
+import csv
+
+SHEET_ID = "1YHZQbrRh7IUZI2-6Vk6tz8DcAtUFPzZGnD6IG7nk6oY"
+SHEET_URL = f"https://google.com{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=DaftarKode"
+
 if "authenticated" not in st.session_state:
     st.session_state["authenticated"] = False
 
 def cek_kode():
-    daftar_kode = st.secrets.get("KODE_AKSES", [])
-    if st.session_state["input_kode"] in daftar_kode:
-        st.session_state["authenticated"] = True
-    else:
-        st.error("Kode spesial salah!")
+    input_user = st.session_state["input_kode"].strip()
+    if not input_user:
+        st.error("Masukkan kode terlebih dahulu!")
+        return
+
+    try:
+        response = urllib.request.urlopen(SHEET_URL)
+        lines = [line.decode("utf-8") for line in response.readlines()]
+        reader = csv.DictReader(lines)
+        daftar_kode = [row["kode"].strip() for row in reader if row.get("kode")]
+
+        if input_user in daftar_kode:
+            st.session_state["authenticated"] = True
+        else:
+            st.error("Kode spesial salah atau tidak terdaftar!")
+    except Exception:
+        st.error("Gagal memverifikasi kode. Pastikan koneksi stabil.")
 
 if not st.session_state["authenticated"]:
     st.title("🔒 LoopScape Web")
