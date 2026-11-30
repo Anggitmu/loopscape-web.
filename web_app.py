@@ -12,8 +12,7 @@ st.set_page_config(
 import urllib.request
 import csv
 
-SHEET_ID = "1YHZQbrRh7IUZI2-6Vk6tz8DcAtUFPzZGnD6IG7nk6oY"
-SHEET_URL = f"https://google.com{SHEET_ID}/export?format=csv"
+SHEET_URL = "https://google.com"
 
 if "authenticated" not in st.session_state:
     st.session_state["authenticated"] = False
@@ -44,8 +43,7 @@ if not st.session_state["authenticated"]:
     st.text_input("Kode Spesial", type="password", key="input_kode")
     st.button("Masuk", on_click=cek_kode)
     st.stop()
-st.title("🌙 LoopScape Web")
-st.write(
+
     "Ubah video pendek (kamera diam) menjadi video relaksasi tidur berdurasi"
     " **1 jam** lengkap dengan transisi halus dan suara konstan."
 )
