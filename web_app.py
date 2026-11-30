@@ -9,7 +9,22 @@ st.set_page_config(
     page_icon="🌙",
     layout="centered",
 )
+if "authenticated" not in st.session_state:
+    st.session_state["authenticated"] = False
 
+def cek_kode():
+    daftar_kode = st.secrets.get("KODE_AKSES", [])
+    if st.session_state["input_kode"] in daftar_kode:
+        st.session_state["authenticated"] = True
+    else:
+        st.error("Kode spesial salah!")
+
+if not st.session_state["authenticated"]:
+    st.title("🔒 LoopScape Web")
+    st.write("Masukkan kode spesial untuk mulai menggunakan aplikasi.")
+    st.text_input("Kode Spesial", type="password", key="input_kode")
+    st.button("Masuk", on_click=cek_kode)
+    st.stop()
 st.title("🌙 LoopScape Web")
 st.write(
     "Ubah video pendek (kamera diam) menjadi video relaksasi tidur berdurasi"
