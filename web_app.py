@@ -44,8 +44,10 @@ if not st.session_state["authenticated"]:
     st.button("Masuk", on_click=cek_kode)
     st.stop()
 
-    "Ubah video pendek (kamera diam) menjadi video relaksasi tidur berdurasi"
-    " **1 jam** lengkap dengan transisi halus dan suara konstan."
+    st.title("🌙 LoopScape Web")
+st.markdown(
+    "Ubah video pendek (kamera diam) menjadi video relaksasi tidur berdurasi "
+    "**1 jam** lengkap dengan transisi halus dan suara konstan."
 )
 
 # Fitur unggah video dari perangkat apa saja (HP, Mac, Windows)
