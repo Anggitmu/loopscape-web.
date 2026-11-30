@@ -13,7 +13,7 @@ import urllib.request
 import csv
 
 SHEET_ID = "1YHZQbrRh7IUZI2-6Vk6tz8DcAtUFPzZGnD6IG7nk6oY"
-SHEET_URL = f"https://google.com{SHEET_ID}/gviz/tq?tqx=out:csv&sheet=DaftarKode"
+SHEET_URL = f"https://google.com{SHEET_ID}/export?format=csv"
 
 if "authenticated" not in st.session_state:
     st.session_state["authenticated"] = False
@@ -25,7 +25,8 @@ def cek_kode():
         return
 
     try:
-        response = urllib.request.urlopen(SHEET_URL)
+        req = urllib.request.Request(SHEET_URL, headers={"User-Agent": "Mozilla/5.0"})
+        response = urllib.request.urlopen(req, timeout=10)
         lines = [line.decode("utf-8") for line in response.readlines()]
         reader = csv.DictReader(lines)
         daftar_kode = [row["kode"].strip() for row in reader if row.get("kode")]
@@ -34,8 +35,8 @@ def cek_kode():
             st.session_state["authenticated"] = True
         else:
             st.error("Kode spesial salah atau tidak terdaftar!")
-    except Exception:
-        st.error("Gagal memverifikasi kode. Pastikan koneksi stabil.")
+    except Exception as e:
+        st.error(f"Error detail: {e}")
 
 if not st.session_state["authenticated"]:
     st.title("🔒 LoopScape Web")
