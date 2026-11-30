@@ -18,7 +18,7 @@ if "authenticated" not in st.session_state:
     st.session_state["authenticated"] = False
 
 def cek_kode():
-    input_user = st.session_state["input_kode"].strip()
+    input_user = st.session_state["input_kode"].strip().upper()
     if not input_user:
         st.error("Masukkan kode terlebih dahulu!")
         return
@@ -26,9 +26,9 @@ def cek_kode():
     try:
         req = urllib.request.Request(SHEET_URL, headers={"User-Agent": "Mozilla/5.0"})
         response = urllib.request.urlopen(req, timeout=10)
-        lines = [line.decode("utf-8") for line in response.readlines()]
-        reader = csv.DictReader(lines)
-        daftar_kode = [row["kode"].strip() for row in reader if row.get("kode")]
+        lines = [line.decode("utf-8-sig") for line in response.readlines()]
+        reader = csv.reader(lines)
+        daftar_kode = [row[0].strip().upper() for row in reader if row and row[0].strip()]
 
         if input_user in daftar_kode:
             st.session_state["authenticated"] = True
